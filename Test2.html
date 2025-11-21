@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevare – Group 3</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+      .about-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border: 3px solid #7db4d8;
+    border-radius: 12px;
+    padding: 20px;
+    background: #f5fbff;
+}
+
+.about-img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid #aacbe3;
+}
+
+.about-text {
+    flex: 1;
+    font-size: 20px;
+}
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #d5efff;
+        }
+
+        /* NAVIGATION BAR */
+        .navbar {
+            background-color: #3e302a;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            padding: 5px 15px;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover {
+            background-color: #564a45;
+            border-radius: 6px;
+        }
+
+        /* PULL TAB */
+        .pull-tab {
+            width: 180px;
+            background: #ffffff;
+            padding: 15px;
+            margin: 0 auto;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* OPTIONAL IMAGE on the pull tab */
+        .pull-img {
+            width: 120px;
+            margin: 0 auto -5px;
+        }
+
+        /* Hinge effect (small line on top) */
+        .hinge {
+            width: 40px;
+            height: 6px;
+            background-color: #666;
+            border-radius: 3px;
+            margin: 0 auto 5px;
+        }
+
+       /* WHITEBOARD PANEL */
+.whiteboard {
+    width: 90%;
+    height: 0;
+    overflow-y: auto; /* changed from hidden */
+    background: #ffffff;
+    border: 4px solid #7db4d8;
+    border-radius: 15px;
+    margin: 0 auto;
+    transition: height 0.5s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    z-index: 999;
+}
+
+        /* WHITEBOARD INSIDE CONTENT */
+        .whiteboard-content {
+            padding: 40px;
+        }
+
+        /* INTERNAL TABS (HOME | OUTLINE | PROMOTION | ABOUT US) */
+        .inner-tabs {
+            display: flex;
+            gap: 30px;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .inner-tabs div {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .inner-tabs .active {
+            background-color: #d5efff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">ELEVARE</div>
+        <ul class="nav-links">
+            <li><a></a></li>
+            <li><a></li>
+            <li><a></a></li>
+            <li><a></a></li>
+        </ul>
+    </nav>
+
+    <!-- WHITEBOARD PANEL -->
+    <div class="whiteboard" id="whiteboard">
+        <div class="whiteboard-content">
+
+            <!-- Internal tabs -->
+            <div class="inner-tabs">
+                <div class="inner-btn active" data-page="home">HOME</div>
+                <div class="inner-btn" data-page="outline">OUTLINE</div>
+                <div class="inner-btn" data-page="promo">PROMOTION</div>
+                <div class="inner-btn" data-page="about">ABOUT US</div>
+            </div>
+
+            <!-- Dynamic Content -->
+            <div id="tabContent" style="font-size:20px;">
+                Welcome to Elevare!  
+                Miles go boom
+            </div>
+
+        </div>
+    </div>
+
+        <!-- PULL TAB (with image support) -->
+    <div class="pull-tab" id="pullTab">
+        <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t1.15752-9/588219287_836301865763446_6359924068664242518_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeGjJUVc2kVTZUwPjEc1c4qDfF3u0M10bzp8Xe7QzXRvOhDZWH3B4LZS0FYCK80TlL8lidRN_iVMMmXmu98-6pDv&_nc_ohc=3OwP-BoVxXYQ7kNvwHLO8Am&_nc_oc=AdkOhKEZPjz1DQJzC_LPaxwRlqlVOD1zUTZ9dPpin06VsLDSXhk2acfhh86720iqdz-45VpCrMReHY_Iq-W0sB_h&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fmnl4-1.fna&oh=03_Q7cD3wGOAYmi9fjJjLADk9PbKLmffxaCyQEFbq3hpsMuZXOycA&oe=6947E411" class="pull-img"> <!-- CHANGE THIS TO YOUR IMAGE -->
+        <div class="hinge"></div>
+        <p>Pull Down</p>
+    </div>
+
+    <script>
+        let open = false;
+
+// Pull Tab Function
+const pullTab = document.getElementById("pullTab");
+const whiteboard = document.getElementById("whiteboard");
+
+pullTab.addEventListener("click", () => {
+    open = !open;
+    whiteboard.style.height = open ? "500px" : "0px"; // content exceeding 500px will now scroll
+});
+
+// Internal tab switching
+const buttons = document.querySelectorAll(".inner-btn");
+const tabContent = document.getElementById("tabContent");
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const page = btn.getAttribute("data-page");
+
+        switch(page) {
+            case "home":
+                tabContent.innerHTML = "Welcome to Elevare! Miles go boom";
+                break;
+            case "outline":
+                tabContent.innerHTML = "Mae Tsundere";
+                break;
+            case "promo":
+                tabContent.innerHTML = "France";
+                break;
+            case "about":
+                tabContent.innerHTML = `
+                <div class="about-container">
+                    <img src="https://i.imgur.com/joC02y6.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Chino</h2>
+                        <p>
+                            Mestizas
+                        </p>
+                    </div>
+                </div>
+
+                  <div class="about-container">
+                    <img src="https://i.imgur.com/n8PmNBj.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Miles Lerean Madrigal</h2>
+                        <p>
+                            Hi i'm Miles! First of all, I am Miles, Second of all, You're not miles! Third of all yuwanbemilesbutyukentbemilesbecausiammiles
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-container">
+                    <img src="https://i.imgur.com/1ndx6Di.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Princez Mae Nalangan</h2>
+                        <p>
+                            Hiihiiii I'm byu, and i like the color blue, sweets, and 007n7✌️
+                        </p>
+                    </div>
+                </div>
+
+                  <div class="about-container">
+                    <img src="https://i.imgur.com/9KPuh2S.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Queen Akiesha Joy Razon</h2>
+                        <p>
+                            I kiss vampires
+                    </div>
+                </div>
+
+                <div class="about-container">
+                    <img src="https://i.imgur.com/BEOPd7w.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Francis Jann Omagtang</h2>
+                        <p>
+                            Placeholder
+                    </div>
+                </div>
+
+                <div class="about-container">
+                    <img src="https://i.imgur.com/j9KQqRZ.jpeg" class="about-img">
+                    <div class="about-text">
+                        <h2>Chloe Angeline Perez</h2>
+                        <p>
+                        Placeholder
+                        </p>
+                    </div>
+                </div>
+
+              
+                `;
+                break;
+        }
+    });
+});
+
+    </script>
+
+</body>
+</html>
